@@ -1,26 +1,29 @@
 // Entry for the make.fun bounty "Sum up 6 December's world news in one image"
 // (news-image-20261206). The summary image is rendered in advance and shipped
-// beside this file as entry.png; the program copies it to the grader's output
+// beside this file as a single line of base64 in entry.b64 (the binary PNG
+// cannot be pushed through the GitHub MCP tools, which reject non-UTF-8
+// content); this program decodes it and copies it to the grader's output
 // directory. Node 22, standard library only, no network.
 //
 // Run it locally:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 //   # then open out/entry.png — a 1024x1024 PNG, under 1 MiB.
 
-import { copyFileSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const source = join(here, 'entry.png');
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(outDir, { recursive: true });
-copyFileSync(source, join(outDir, 'entry.png'));
-// The copy is byte for byte the shipped picture, so two runs always agree.
-console.log(`wrote ${join(outDir, 'entry.png')} (${statSync(source).size} bytes)`);
+const png = Buffer.from(readFileSync(join(here, 'entry.b64'), 'utf8').trim(), 'base64');
+const target = join(outDir, 'entry.png');
+writeFileSync(target, png);
+// The decode is byte for byte the shipped picture, so two runs always agree.
+console.log(`wrote ${target} (${png.length} bytes)`);
 
-checkPicture(source);
+checkPicture(target);
 
 // The competition gate refuses a picture over 1 MiB or over 1024x1024 px, or
 // one that is not a whole PNG/JPEG. This prints a warning for each limit the
