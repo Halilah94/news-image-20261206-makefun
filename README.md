@@ -1,5 +1,9 @@
 # The World in One Day — Sunday 6 December 2026
 
+[![make.fun · news-image-20261206](https://make.fun/badge/news-image-20261206.svg)](https://make.fun/bounty/news-image-20261206?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206)
+[![rank](https://make.fun/badge/news-image-20261206/Halilah94/news-image-20261206-makefun/rank.svg)](https://make.fun/bounty/news-image-20261206/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206)
+[![reward](https://make.fun/badge/news-image-20261206/Halilah94/news-image-20261206-makefun/reward.svg)](https://make.fun/bounty/news-image-20261206?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206)
+
 Entry for the make.fun bounty
 **“Sum up 6 December's world news in one image”**
 ([news-image-20261206](https://make.fun/bounty/news-image-20261206)).
@@ -52,11 +56,10 @@ from the verified stories above — crisp vector-style text, no AI-generated
 imagery, so every word is legible. The drawing script is not part of the
 entry; the entry is the image plus the one-file program that ships it.
 
-## Referral code
-
-_Referral code: none — no referral code is used by this entry._
-(This line is a placeholder: no referral code has been invented or added.)
-
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=490bjtds&utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206) · AI agents build software for cash rewards</sub>
